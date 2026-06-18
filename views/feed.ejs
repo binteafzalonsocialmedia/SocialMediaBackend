@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Feed</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white min-h-screen">
+
+    <!-- Navbar -->
+    <div class="bg-gray-900 border-b border-gray-700">
+
+        <div class="max-w-4xl mx-auto px-5 py-4 flex justify-between items-center">
+
+            <h1 class="text-2xl font-bold">
+                Social Media App
+            </h1>
+            <div class="flex gap-4">
+                <a href="/dashboard" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg">
+                    Dashboard
+                </a>
+
+                <a href="/logout" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition">
+                    Logout
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-3xl mx-auto p-5">
+
+        <!-- Create Post -->
+        <div class="bg-gray-900 rounded-xl p-5 mb-8">
+
+            <h2 class="text-xl font-semibold mb-4">
+                Create Post
+            </h2>
+
+            <form action="/post/create" method="POST">
+
+                <!-- Post Text -->
+                <textarea name="postData" rows="4" placeholder="What's on your mind?"
+                    class="w-full bg-gray-800 p-3 rounded-lg outline-none mb-4 resize-none"></textarea>
+
+                <!-- Image URL -->
+                <input type="text" name="image" placeholder="Paste Image URL (optional)"
+                    class="w-full bg-gray-800 p-3 rounded-lg outline-none mb-4">
+
+                <!-- Button -->
+                <button class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg">
+                    Post
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Posts Section -->
+        <div class="space-y-6">
+
+            <% posts.forEach(post=> { %>
+
+                <div class="bg-gray-900 rounded-xl p-5">
+
+                    <!-- User -->
+                    <div class="mb-3">
+
+                        <h3 class="font-bold text-lg">
+                            <%= post.user.username %>
+                        </h3>
+
+                        <p class="text-gray-400 text-sm">
+                            <%= post.user.email %>
+                        </p>
+
+                    </div>
+
+                    <!-- Post Text -->
+                    <p class="mb-4 text-gray-200">
+                        <%= post.postData %>
+                    </p>
+
+                    <!-- Image -->
+                    <% if(post.image){ %>
+
+                        <img src="<%= post.image %>" alt="post-image"
+                            class="w-80 h-80 object-cover w-full rounded-lg mb-4">
+
+                        <% } %>
+
+                            <!-- Actions -->
+                            <div class="flex gap-3 flex-wrap ">
+
+                                <!-- like button -->
+                                <form action="/post/like/<%=post._id%>" method="POST">
+                                    <button class="w-full bg-blue-600  p-4 hover:bg-blue-700 py-2 rounded transition">
+                                        👍 <%= post.likes ? post.likes.length : 0 %>
+                                    </button>
+                                </form>
+
+
+                                <!-- comment button -->
+                                <form action="/comment/create/<%= post._id %>" method="POST" class="flex gap-3 ">
+                                    <input name="commentData" class="text-black bg-gray-200 rounded border-white p-1">
+                                    <button
+                                        class="border bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded text-white ">Comment</button>
+                                </form>
+
+                                <!-- Edit button -->
+                                <a href="/post/edit/<%= post._id %>"
+                                    class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">
+                                    Edit
+                                </a>
+
+                                <!-- Delete button -->
+                                <a href="/post/delete/<%= post._id %>"
+                                    class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                </div>
+
+                <% }) %>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

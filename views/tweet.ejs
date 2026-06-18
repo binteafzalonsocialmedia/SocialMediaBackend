@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tweets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+</head>
+
+<body class="bg-black text-white min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-gray-900 border-b border-gray-700">
+
+        <div class="max-w-5xl mx-auto px-5 py-4 flex justify-between items-center">
+
+            <h1 class="text-2xl font-bold">
+                Tweets
+            </h1>
+
+            <a href="/dashboard" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg">
+                Dashboard
+            </a>
+
+        </div>
+
+    </nav>
+
+    <div class="max-w-3xl mx-auto p-5">
+
+        <!-- Create Tweet -->
+
+        <div class="bg-gray-900 p-5 rounded-xl mb-8">
+
+            <h2 class="text-xl font-bold mb-4">
+                Create Tweet
+            </h2>
+
+            <form action="/tweet/create" method="POST">
+
+                <textarea name="tweetData" rows="3" maxlength="280" placeholder="What's happening?"
+                    class="w-full bg-gray-800 p-3 rounded-lg mb-4 resize-none"></textarea>
+
+                <button class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg">
+                    Tweet
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Tweets List -->
+
+        <div class="space-y-5">
+
+            <% tweets.forEach(tweet=> { %>
+
+                <div class="bg-gray-900 p-5 rounded-xl">
+
+                    <div class="mb-3">
+
+                        <h3 class="font-bold">
+                            <%= tweet.user.username %>
+                        </h3>
+
+                        <p class="text-sm text-gray-400">
+                            <%= tweet.user.email %>
+                        </p>
+
+                    </div>
+
+                    <p class="mb-5">
+                        <%= tweet.tweetData %>
+                    </p>
+
+                    <div class="flex gap-3">
+
+                        <a href="/tweet/edit/<%= tweet._id %>"
+                            class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded">
+                            Edit
+                        </a>
+
+                        <a href="/tweet/delete/<%= tweet._id %>" class="bg-red-700 hover:bg-red-800 px-4 py-2 rounded">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <% }) %>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

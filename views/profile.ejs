@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        <%= user.username %> | Profile
+    </title>
+    <meta name="description" content="Profile page of <%= user.username %>. Edit bio, images and social links." />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white">
+
+    <div class="max-w-4xl mx-auto px-4 pb-10">
+
+        <!-- COVER SECTION -->
+        <div class="relative mt-6">
+
+            <!-- Cover Image -->
+            <div class="h-56 w-full rounded-xl overflow-hidden bg-gray-900">
+                <img src="<%= user.coverImage || 'https://via.placeholder.com/1200x400' %>" alt="Cover Image"
+                    class="w-full h-full object-cover" />
+            </div>
+
+            <!-- Profile Image -->
+            <div class="absolute -bottom-12 left-6">
+                <img src="<%= user.profilePic || 'https://via.placeholder.com/150' %>" alt="Profile Picture"
+                    class="w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-black object-cover" />
+            </div>
+
+        </div>
+
+        <!-- PROFILE FORM -->
+        <form action="/profile/update" method="POST" enctype="multipart/form-data" class="mt-16 space-y-6">
+
+            <!-- IMAGE UPLOAD -->
+            <div class="bg-gray-900 p-5 rounded-xl space-y-4">
+
+                <h2 class="text-lg font-semibold">Profile Images</h2>
+
+                <div>
+                    <label class="text-sm text-gray-400">Change Cover Image</label>
+                    <input type="file" name="coverImage"
+                        class="w-full mt-1 text-sm bg-black border border-gray-700 p-2 rounded-lg" />
+                </div>
+
+                <div>
+                    <label class="text-sm text-gray-400">Change Profile Picture</label>
+                    <input type="file" name="profilePic"
+                        class="w-full mt-1 text-sm bg-black border border-gray-700 p-2 rounded-lg" />
+                </div>
+
+            </div>
+
+            <!-- BASIC INFO -->
+            <div class="bg-gray-900 p-5 rounded-xl space-y-4">
+
+                <h2 class="text-lg font-semibold">Basic Info</h2>
+
+                <div>
+                    <label class="text-sm text-gray-400">Username</label>
+                    <input type="text" name="username" value="<%= user.username %>"
+                        class="w-full mt-1 p-2 rounded-lg bg-black border border-gray-700 focus:outline-none focus:border-white"
+                        required />
+                </div>
+
+                <div>
+                    <label class="text-sm text-gray-400">Bio</label>
+                    <textarea name="bio" rows="4"
+                        class="w-full mt-1 p-2 rounded-lg bg-black border border-gray-700 focus:outline-none focus:border-white"><%= user.bio || '' %></textarea>
+                </div>
+
+            </div>
+
+            <!-- SOCIAL LINKS -->
+            <div class="bg-gray-900 p-5 rounded-xl space-y-4">
+
+                <h2 class="text-lg font-semibold">Social Links</h2>
+
+                <div class="grid md:grid-cols-2 gap-4">
+
+                    <div>
+                        <label class="text-sm text-gray-400">Instagram</label>
+                        <input type="url" name="instagram" value="<%= user.instagram || '' %>"
+                            class="w-full mt-1 p-2 rounded-lg bg-black border border-gray-700" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-400">Twitter / X</label>
+                        <input type="url" name="twitter" value="<%= user.twitter || '' %>"
+                            class="w-full mt-1 p-2 rounded-lg bg-black border border-gray-700" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-400">LinkedIn</label>
+                        <input type="url" name="linkedin" value="<%= user.linkedin || '' %>"
+                            class="w-full mt-1 p-2 rounded-lg bg-black border border-gray-700" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-400">GitHub</label>
+                        <input type="url" name="github" value="<%= user.github || '' %>"
+                            class="w-full mt-1 p-2 rounded-lg bg-black border border-gray-700" />
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SAVE BUTTON -->
+            <button type="submit"
+                class="w-full bg-white text-black font-semibold py-2 rounded-lg hover:bg-gray-300 transition">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

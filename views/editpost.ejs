@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white min-h-screen flex justify-center items-center">
+
+    <div class="bg-gray-900 p-8 rounded-xl w-full max-w-2xl">
+
+        <h1 class="text-3xl font-bold mb-6">
+            Edit Post
+        </h1>
+
+        <form action="/post/update/<%= post._id %>" method="POST">
+
+            <!-- Post Text -->
+            <textarea name="postData" rows="5"
+                class="w-full bg-gray-800 p-3 rounded-lg mb-4 outline-none resize-none"><%= post.postData %></textarea>
+
+            <!-- Image URL -->
+            <input type="text" name="image" value="<%= post.image %>"
+                class="w-full bg-gray-800 p-3 rounded-lg mb-4 outline-none">
+
+            <div class="flex gap-3">
+
+                <button class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg">
+                    Update Post
+                </button>
+
+                <a href="/feed" class="bg-gray-700 hover:bg-gray-600 px-6 py-2 rounded-lg">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

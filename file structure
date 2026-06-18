@@ -1,0 +1,33 @@
+project/
+
+├── app.js
+
+├── config/
+│   └── db.js
+
+├── models/
+│   ├── admin.js
+│   └── employee.js
+
+├── middleware/
+│   └── auth.js
+
+├── routes/
+│   ├── adminRoutes.js
+│   └── employeeRoutes.js
+
+├── views/
+│   ├── adminRegister.ejs
+│   ├── adminLogin.ejs
+│   ├── adminDashboard.ejs
+│   ├── employeeLogin.ejs
+│   ├── employeeDashboard.ejs
+│   ├── createEmployee.ejs
+│   └── editEmployee.ejs
+
+├── public/
+│   └── style.css
+
+├── package.json
+
+└── node_modules/

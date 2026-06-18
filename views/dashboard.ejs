@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white min-h-screen">
+
+
+    <!-- Navbar -->
+    <nav class="bg-gray-900 border-b border-gray-700">
+
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <h1 class="text-2xl font-bold">
+                Social Media App
+            </h1>
+
+            <div class="flex gap-4">
+
+                <a href="/post" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition">
+                    Posts
+                </a>
+
+                <a href="/files" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition">
+                    Upload Files
+                </a>
+
+                <a href="/tweets" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition">
+                    Tweets
+                </a>
+
+                <a href="/logout" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="max-w-5xl mx-auto px-6 py-16">
+
+        <h2 class="text-5xl font-bold mb-4">
+            Welcome
+        </h2>
+
+        <p class="text-gray-400 text-lg mb-12">
+            Manage posts, upload files, and share quick thoughts.
+        </p>
+
+        <!-- Cards -->
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <!-- Posts -->
+            <div class="bg-gray-900 rounded-2xl p-6 hover:scale-105 transition">
+
+                <h3 class="text-xl font-bold mb-3">
+                    Posts
+                </h3>
+
+                <p class="text-gray-400 mb-6">
+                    Create image posts and interact with users.
+                </p>
+
+                <a href="/post" class="bg-blue-600 px-4 py-2 rounded-lg inline-block">
+                    Open posts
+                </a>
+
+            </div>
+
+            <!-- Upload -->
+            <div class="bg-gray-900 rounded-2xl p-6 hover:scale-105 transition">
+
+                <h3 class="text-xl font-bold mb-3">
+                    Upload Files
+                </h3>
+
+                <p class="text-gray-400 mb-6">
+                    Upload documents, images and media files.
+                </p>
+
+                <a href="/files" class="bg-green-600 px-4 py-2 rounded-lg inline-block">
+                    Open Files
+                </a>
+
+            </div>
+
+            <!-- Tweets -->
+            <div class="bg-gray-900 rounded-2xl p-6 hover:scale-105 transition">
+
+                <h3 class="text-xl font-bold mb-3">
+                    Tweets
+                </h3>
+
+                <p class="text-gray-400 mb-6">
+                    Share short status updates instantly.
+                </p>
+
+                <a href="/tweets" class="bg-purple-600 px-4 py-2 rounded-lg inline-block">
+                    Open Tweets
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
